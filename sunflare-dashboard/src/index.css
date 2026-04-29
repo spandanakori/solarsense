@@ -1,0 +1,166 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@layer base {
+  :root {
+    --background: 40 60% 97%;
+    --foreground: 25 35% 15%;
+
+    --card: 40 80% 99%;
+    --card-foreground: 25 35% 15%;
+
+    --popover: 40 80% 99%;
+    --popover-foreground: 25 35% 15%;
+
+    --primary: 35 95% 55%;
+    --primary-foreground: 30 40% 12%;
+    --primary-glow: 45 100% 65%;
+
+    --secondary: 40 50% 92%;
+    --secondary-foreground: 25 35% 20%;
+
+    --muted: 40 30% 94%;
+    --muted-foreground: 30 15% 45%;
+
+    --accent: 30 100% 60%;
+    --accent-foreground: 25 40% 12%;
+
+    --solar: 45 100% 58%;
+    --solar-glow: 48 100% 68%;
+    --sun: 35 100% 55%;
+    --sun-glow: 40 100% 65%;
+
+    --surplus: 145 70% 45%;
+    --surplus-glow: 145 80% 60%;
+    --deficit: 5 85% 60%;
+    --deficit-glow: 10 90% 68%;
+
+    --destructive: 5 85% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 40 40% 88%;
+    --input: 40 40% 88%;
+    --ring: 35 95% 55%;
+
+    --radius: 1rem;
+
+    --gradient-sunrise: linear-gradient(135deg, hsl(48 100% 70%), hsl(30 100% 60%) 50%, hsl(15 95% 60%));
+    --gradient-warm: linear-gradient(180deg, hsl(45 100% 96%), hsl(35 90% 92%));
+    --gradient-glow: radial-gradient(circle at 50% 0%, hsl(45 100% 75% / 0.5), transparent 70%);
+    --gradient-card: linear-gradient(145deg, hsl(40 100% 99%), hsl(40 60% 96%));
+    --gradient-surplus: linear-gradient(135deg, hsl(145 70% 55%), hsl(160 65% 50%));
+    --gradient-deficit: linear-gradient(135deg, hsl(5 85% 65%), hsl(20 90% 60%));
+
+    --shadow-glow: 0 0 40px hsl(45 100% 60% / 0.35);
+    --shadow-soft: 0 10px 40px -10px hsl(35 80% 50% / 0.2);
+    --shadow-card: 0 4px 20px -4px hsl(30 50% 40% / 0.12);
+    --shadow-surplus: 0 0 30px hsl(145 80% 55% / 0.45);
+    --shadow-deficit: 0 0 30px hsl(5 90% 60% / 0.45);
+
+    --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+    --sidebar-background: 40 60% 97%;
+    --sidebar-foreground: 25 35% 15%;
+    --sidebar-primary: 35 95% 55%;
+    --sidebar-primary-foreground: 30 40% 12%;
+    --sidebar-accent: 40 50% 92%;
+    --sidebar-accent-foreground: 25 35% 20%;
+    --sidebar-border: 40 40% 88%;
+    --sidebar-ring: 35 95% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    background-image:
+      linear-gradient(180deg, hsl(45 100% 96% / 0.45), hsl(35 90% 92% / 0.4) 40%, hsl(30 95% 88% / 0.35)),
+      radial-gradient(ellipse 80% 50% at 50% -20%, hsl(45 100% 80% / 0.25), transparent),
+      url('/src/assets/solar-bg.jpg');
+    background-size: cover, cover, cover;
+    background-position: center, center, center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+  .font-mono { font-family: 'JetBrains Mono', monospace; }
+}
+
+@layer utilities {
+  .text-gradient-solar {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-sunrise);
+  }
+  .bg-gradient-sunrise { background-image: var(--gradient-sunrise); }
+  .bg-gradient-warm { background-image: var(--gradient-warm); }
+  .bg-gradient-card { background-image: var(--gradient-card); }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+  .shadow-card { box-shadow: var(--shadow-card); }
+  .shadow-surplus { box-shadow: var(--shadow-surplus); }
+  .shadow-deficit { box-shadow: var(--shadow-deficit); }
+
+  .glass {
+    background: linear-gradient(145deg, hsl(40 100% 99% / 0.8), hsl(40 80% 96% / 0.6));
+    backdrop-filter: blur(20px);
+    border: 1px solid hsl(40 80% 90% / 0.6);
+  }
+
+  .flow-line {
+    stroke-dasharray: 6 8;
+    animation: flow 1.2s linear infinite;
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(hsl(35 60% 80% / 0.15) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(35 60% 80% / 0.15) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+}
+
+@keyframes flow {
+  to { stroke-dashoffset: -28; }
+}
+@keyframes line-pulse {
+  0%, 100% { opacity: 0.85; stroke-width: 0.9; filter: drop-shadow(0 0 4px hsl(25 100% 45%)); }
+  50%      { opacity: 1;    stroke-width: 1.3; filter: drop-shadow(0 0 10px hsl(25 100% 50%)); }
+}
+.animate-line-pulse { animation: line-pulse 1.6s ease-in-out infinite; }
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; filter: drop-shadow(0 0 8px currentColor); }
+  50% { opacity: 0.6; filter: drop-shadow(0 0 18px currentColor); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes ring-fill {
+  from { stroke-dashoffset: var(--ring-start, 283); }
+  to { stroke-dashoffset: var(--ring-end, 0); }
+}
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes sun-rays {
+  to { transform: rotate(360deg); }
+}
